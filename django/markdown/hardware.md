@@ -47,7 +47,7 @@ the available resources - nodes, SDRs and phones - to create a rich experimental
 
 ### Methodology
 
-Experimental scenarios can be created using standard tools. We also provide [tutorials, and Python libraries](tutorial.md)
+Experimental scenarios can be created using standard tools. We also provide [tutorials, and Python libraries](/docs/user)
 that can optionally help you efficiently orchestrate the complete experimental workflow, from deployment to data collection.
 </div>
 </div> <!-- row -->
@@ -136,7 +136,7 @@ Note that:
   (VNC-compliant),  
   pointing directly at `faraday-macphone1.inria.fr`
 * You will find more details about controlling the phone [in the
-  tutorials section](/tuto-130-5g.md#PHONE).
+  tutorials section](/docs/user/offering-5g#tab-offering-5g-phones).
 
 </div>
 

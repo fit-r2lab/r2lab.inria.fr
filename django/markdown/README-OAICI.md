@@ -18,7 +18,7 @@ You have the choice to either deploy them automatically, through the  **deploy.p
 
   `oaici-docker $ deploy.py -s slicename`
 
-  We assume that you have installed nepi-ng on your host before, see [nepi-ng tuto](https://r2lab.inria.fr/tuto-030-nepi-ng-install.md) and that you booked a R2lab timeslot with your slice, see [R2lab reservation](https://r2lab.inria.fr/tuto-010-registration.md).
+  We assume that you have installed nepi-ng on your host before, see [nepi-ng tuto](https://r2lab.inria.fr/docs/user/nepi-ng/install) and that you booked a R2lab timeslot with your slice, see [R2lab reservation](https://r2lab.inria.fr/docs/user/getting-started/registration).
 
   The above script takes about 8mn to complete. It has several options, use ``deploy.py --help`` to see all of them. Once it finishes, you can directly go to Step 4 "Logs & Testing".
 

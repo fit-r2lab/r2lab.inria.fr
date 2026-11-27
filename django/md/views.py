@@ -91,7 +91,6 @@ def parse(markdown_file):
     << tuto_tabs ID1->"title 1" ... IDn->"title n" >>
         -> a bootstrap tabs-based <nav> that shows the various parts
            in that tuto page
-           this includes the 'tutorial_index' as the last rightmost dropdown
            each ID should then be defined in a subsequent <div id="ID">
         the first ID is considered active, active-tab.js
            is in charge of tweaking that if needed
@@ -337,7 +336,6 @@ def implement_tuto_tabs(id_titles):
         result += f'''<li class="nav-item"><a class="nav-link {klass}"
 data-toggle="tab" href="#{divid}" role="tab">{title}</a></li>'''
 
-    result += implement_include('r2lab/tutos-index.html', 'include')
     result += f'</ul></div>'
 
     return result

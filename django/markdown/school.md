@@ -18,7 +18,7 @@ Check out
 
 Also remember to use the R2lab website <https://r2lab.inria.fr>
 
-* in particular an extensive set of tutorials on [the TUTOS page](/tutorial.md)
+* in particular an extensive set of tutorials on [the TUTOS page](/docs/user)
 * in everyday life the most useful page is [the RUN page](/run.md)
 
 *****
