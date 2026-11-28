@@ -28,6 +28,24 @@ PUBLISH_PATH=/var/www/r2lab.inria.fr
 
 # no --delete, as this would remove the contents of raw/
 rsync -ai --exclude .git ./ $PUBLISH_PATH/
+
+# remove what this repo once published and no longer tracks; anything else
+# (raw/, .venv, node_modules, runtime files) is never in that list
+root=$(realpath "$PUBLISH_PATH")
+LC_ALL=C comm -23 \
+    <(git -c core.quotePath=false log --no-renames --diff-filter=A --name-only --pretty=format: | sed '/^$/d' | LC_ALL=C sort -u) \
+    <(git -c core.quotePath=false ls-files | LC_ALL=C sort -u) |
+while IFS= read -r path; do
+    target="$root/$path"
+    # files and symlinks only, never a directory
+    [[ -L "$target" || -f "$target" ]] || continue
+    # never reach through a symlinked directory
+    parent=$(dirname "$target")
+    [[ "$(realpath -m "$parent")" == "$parent" ]] || continue
+    rm -v -- "$target"
+    [[ "$parent" == "$root" ]] || (cd "$root" && rmdir -p --ignore-fail-on-non-empty "$(dirname "$path")")
+done
+
 (cd $PUBLISH_PATH/react && npm install && npm run build)
 rsync -ai nepi-ng-index.html /var/www/nepi-ng/index.html
 
