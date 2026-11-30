@@ -1,8 +1,8 @@
 # Purpose
 
-This directory contains the code for the django app that runs on `r2lab.inria.fr` 
+This directory contains the code the `r2lab.inria.fr` website
 
-It used to be co-located as a subdir of a git repo simply named `r2lab` but that was growing too big, hence the split
+See https://r2lab.inria.fr/docs/developer/repos/website for more details
 
-It marginally depends on yet a third repo named `r2lab-raw` that comes with some static data, that were deemed too heavy to remain here.
-
+As an accessory, it also contains the landing page of https://nepi-ng.inria.fr/,
+mostly out of laziness to host this separately..
