@@ -51,6 +51,9 @@ else:
 # the SIDECAR env. variable, if set, overrides the sidecar url
 # e.g. SIDECAR=wss://r2lab-sidecar.inria.fr/ to use the production sidecar in devel mode
 sidecar_url = os.getenv('SIDECAR') or sidecar_url
+# likewise, R2LABAPI overrides the r2labapi url
+# e.g. R2LABAPI=https://r2labapi.inria.fr/ to use the production API in devel mode
+r2labapi_url = os.getenv('R2LABAPI') or r2labapi_url
 print(f"Using r2labapi_url={r2labapi_url}  sidecar_url={sidecar_url}")
 
 ####################
