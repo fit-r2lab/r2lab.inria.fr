@@ -10,6 +10,7 @@ import { node_distro, known_distros, logo_name } from '/assets/r2lab/distros.js'
 import { same_value } from '/assets/r2lab/same-value.js'
 import { static_value, is_unavailable, unavailable_details } from '/assets/r2lab/node-static.js'
 import { Sidecar } from "/assets/r2lab/sidecar.js"
+import { empty_slots } from "/assets/r2lab/empty-slots.js"
 
 // the space between nodes is the unit
 const UNIT = 80
@@ -150,7 +151,7 @@ let livemap_geometry = {
       // xxx would be nicer to fetch this from the database...
       usrp_name: "usrp02", usrp_type: "b210"},
     { id: 14, i: 2, j: 3 },
-    // { id: 15, i: 2, j: 4 },                 // currently empty slot
+    { id: 15, i: 2, j: 4 },
     { id: 16, i: 3, j: 0 },
     { id: 4, i: 3, j: 2, nodepc: true,         // formerly node17
       // xxx would be nicer to fetch this from the database...
@@ -758,6 +759,8 @@ export class LiveMap {
     // this map contains the names of the usrps attached to nodepc's
     this.nodepc_usrpnames_to_nodes = new Map()
     for (let mapnode_spec of livemap_geometry.mapnode_specs) {
+      if (empty_slots.includes(mapnode_spec.id))
+        continue
       if (mapnode_spec.nodepc) {
         const nodepc = new MapNodePc(mapnode_spec)
         this.nodepcs.push(nodepc)

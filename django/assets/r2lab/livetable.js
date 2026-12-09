@@ -10,6 +10,7 @@ load_css("/assets/r2lab/livetable.css")
 
 import { node_distro, metal_distro, container_distro, metal_is_live, known_distros } from '/assets/r2lab/distros.js'
 import { LiveColumnsNode, LiveColumns, livecolumns_options, span_html } from '/assets/r2lab/livecolumns.js'
+import { empty_slots } from '/assets/r2lab/empty-slots.js'
 
 ////////// configurable
 export let livetable_options = {
@@ -268,8 +269,10 @@ export class LiveTable extends LiveColumns {
   }
 
   init_nodes() {
-    for (let i = 0; i < livecolumns_options.nb_nodes; i++) {
-      this.nodes[i] = new LiveTableNode(i + 1)
+    for (let id = 1; id <= livecolumns_options.nb_nodes; id++) {
+      if (empty_slots.includes(id))
+        continue
+      this.nodes.push(new LiveTableNode(id))
     }
   }
 }

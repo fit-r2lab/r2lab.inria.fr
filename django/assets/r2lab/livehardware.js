@@ -9,6 +9,7 @@ import { load_css } from "/assets/r2lab/load-css.js"
 load_css("/assets/r2lab/livehardware.css")
 
 import { LiveColumnsNode, LiveColumns, livecolumns_options, span_html } from '/assets/r2lab/livecolumns.js'
+import { empty_slots } from '/assets/r2lab/empty-slots.js'
 import { static_value } from '/assets/r2lab/node-static.js'
 
 //////////////////////////////
@@ -113,8 +114,10 @@ class LiveHardware extends LiveColumns {
   }
 
   init_nodes() {
-    for (let i = 0; i < livecolumns_options.nb_nodes; i++) {
-      this.nodes[i] = new LiveHardwareNode(i + 1)
+    for (let id = 1; id <= livecolumns_options.nb_nodes; id++) {
+      if (empty_slots.includes(id))
+        continue
+      this.nodes.push(new LiveHardwareNode(id))
     }
   }
 }

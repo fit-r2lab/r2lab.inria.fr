@@ -218,8 +218,9 @@ export class LiveColumns {
   }
 
 
+  // the nodes array has no entry for empty slots, so no direct indexing
   locate_node_by_id(id) {
-    return this.nodes[id - 1]
+    return this.nodes.find(node => node.id == id)
   }
 
 
