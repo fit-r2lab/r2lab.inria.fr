@@ -150,7 +150,7 @@ let livemap_geometry = {
       // xxx would be nicer to fetch this from the database...
       usrp_name: "usrp02", usrp_type: "b210"},
     { id: 14, i: 2, j: 3 },
-    { id: 15, i: 2, j: 4 },
+    // { id: 15, i: 2, j: 4 },                 // currently empty slot
     { id: 16, i: 3, j: 0 },
     { id: 4, i: 3, j: 2, nodepc: true,         // formerly node17
       // xxx would be nicer to fetch this from the database...
