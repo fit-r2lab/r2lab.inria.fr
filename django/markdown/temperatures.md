@@ -113,6 +113,31 @@ skip_footer: yes
 // const URL = "http://localhost:8081/data.json";
 const URL = "/api/relays/temperatures";
 
+// 24-hour time axis labels, the finest non-zero unit picks the format
+const TIME_AXIS = {
+  format: {
+    year: "%Y",
+    quarter: "%b %Y",
+    month: "%b %Y",
+    week: "%d %b",
+    date: "%d %b",
+    hours: "%H:%M",
+    minutes: "%H:%M",
+    seconds: "%H:%M:%S",
+    milliseconds: ".%L",
+  },
+};
+
+// the x axis covers the whole requested period up to now,
+// so that missing data shows as a blank
+function timeScale(params) {
+  const now = Date.now();
+  // "forever" choices have no duration: start at the oldest point
+  if (!params.duration) return { domainMax: now };
+  const days = parseInt(params.duration, 10);
+  return { domain: [now - days * 24 * 3600 * 1000, now] };
+}
+
 // Vega-Lite specs
 const specStacked = {
   $schema: "https://vega.github.io/schema/vega-lite/v6.json",
@@ -132,7 +157,7 @@ const specStacked = {
   spec: {
     width: "container",
     height: 100,
-    mark: { type: "line", point: { size: 15 } },
+    mark: { type: "line", point: { size: 15 }, clip: true },
 
     params: [
       {
@@ -186,7 +211,7 @@ const specCombined = {
     },
   ],
 
-    mark: { type: "line", point: { size: 15 } },
+    mark: { type: "line", point: { size: 15 }, clip: true },
 
   encoding: {
     x: {
@@ -250,6 +275,11 @@ function displayTemperaturesFromDialog() {
 
       specStacked.data = { values: merged };
       specCombined.data = { values: merged };
+      const scale = timeScale(params);
+      for (const x of [specStacked.spec.encoding.x, specCombined.encoding.x]) {
+        x.scale = scale;
+        x.axis = TIME_AXIS;
+      }
       renderChart();
       loadingDiv.style.display = "none";
 
